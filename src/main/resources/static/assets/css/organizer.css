@@ -279,20 +279,25 @@ body {
     border-top: 1px solid rgba(255, 255, 255, 0.18);
 }
 
-.sidebar-logout a {
+.sidebar-logout button {
     display: flex;
     align-items: center;
     gap: 12px;
+    width: 100%;
     padding: 11px 13px;
+    border: 0;
     border-radius: 8px;
-    text-decoration: none;
+    background: transparent;
+    text-align: left;
+    font: inherit;
     color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
     font-size: 14.5px;
     font-weight: 500;
     transition: background 0.18s ease, color 0.18s ease;
 }
 
-.sidebar-logout a i {
+.sidebar-logout button i {
     width: 18px;
     font-size: 15px;
     text-align: center;
@@ -301,18 +306,35 @@ body {
 }
 
 /* Same hover as .nav-link — colour only, so every row behaves alike */
-.sidebar-logout a:hover {
+.sidebar-logout button:hover {
     color: #ffffff;
 }
 
-.sidebar-logout a:hover i {
+.sidebar-logout button:hover i {
     color: #ffffff;
 }
 
-.sidebar-logout a:focus-visible {
+.sidebar-logout button:focus-visible {
     outline: 2px solid rgba(255, 255, 255, 0.75);
     outline-offset: 2px;
 }
+
+.logout-modal {
+    position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px;
+}
+.logout-modal.is-hidden { display: none; }
+.logout-modal-backdrop { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(3px); }
+.logout-modal-card { position: relative; width: min(100%, 410px); padding: 32px; border: 1px solid #e2e8f0; border-radius: 20px; background: #fff; box-shadow: 0 24px 70px rgba(15, 23, 42, 0.24); text-align: center; animation: logout-modal-in 0.18s ease-out; }
+.logout-modal-icon { display: grid; place-items: center; width: 58px; height: 58px; margin: 0 auto 18px; border-radius: 50%; background: #eff6ff; color: #2563eb; font-size: 22px; }
+.logout-modal-card h2 { color: #172554; font: 700 1.25rem "Poppins", sans-serif; }
+.logout-modal-card p { margin: 9px 0 25px; color: #64748b; font-size: 0.92rem; }
+.logout-modal-actions { display: flex; justify-content: center; gap: 10px; }
+.logout-modal-actions button { min-width: 130px; padding: 11px 16px; border-radius: 10px; font: 600 0.88rem "Inter", sans-serif; cursor: pointer; }
+.logout-modal-cancel { border: 1px solid #cbd5e1; background: #fff; color: #334155; }
+.logout-modal-confirm { border: 1px solid #dc2626; background: #dc2626; color: #fff; }
+.logout-modal-cancel:hover { background: #f8fafc; }
+.logout-modal-confirm:hover { background: #b91c1c; }
+@keyframes logout-modal-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
 
 /* Main area + top bar */
@@ -443,7 +465,7 @@ body {
 
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 20px;
     margin-bottom: 28px;
 }
@@ -632,6 +654,53 @@ body {
 .decision-reject:hover {
     background: #ffe4e6;
     box-shadow: 0 5px 12px rgba(244, 63, 94, 0.16);
+}
+
+.decision-send {
+    border-color: #bbdefb;
+    background: #e3f2fd;
+    color: #0d47a1;
+}
+
+.decision-send:hover {
+    background: #bbdefb;
+    box-shadow: 0 5px 12px rgba(13, 71, 161, 0.16);
+}
+
+.decision-note-input {
+    display: block;
+    width: 220px;
+    max-width: 100%;
+    margin-bottom: 8px;
+    padding: 7px 10px;
+    border: 1px solid #bbdefb;
+    border-radius: 8px;
+    background: #fff;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    color: var(--ink);
+}
+
+.decision-note-input::placeholder {
+    color: #78909c;
+}
+
+.decision-note-text {
+    margin-top: 6px;
+    max-width: 240px;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    color: var(--ink-soft);
+    white-space: pre-line;
+    line-height: 1.4;
+}
+
+.decision-note-cell {
+    max-width: 280px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    white-space: pre-line;
+    line-height: 1.4;
 }
 
 .status-open::before,
@@ -1060,8 +1129,58 @@ body {
 }
 
 /* Simple management tables */
-.table-container {
+.table-container,
+.overflow-x-auto {
     overflow-x: auto;
+}
+
+/* Dashboard / registrations tables (plain <table> inside .overflow-x-auto) */
+.overflow-x-auto table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 560px;
+}
+
+.overflow-x-auto th,
+.overflow-x-auto td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid #e3f2fd;
+    vertical-align: middle;
+}
+
+.overflow-x-auto th {
+    background: var(--brand-soft);
+    color: var(--ink-soft);
+    font-family: "Poppins", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+}
+
+.overflow-x-auto td {
+    color: var(--ink);
+}
+
+.overflow-x-auto td strong {
+    font-weight: 600;
+}
+
+.overflow-x-auto tbody tr:hover td {
+    background: #f5f9ff;
+}
+
+.overflow-x-auto tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.overflow-x-auto td[colspan] {
+    text-align: center;
+    padding: 22px 14px;
+    color: var(--ink-soft);
 }
 
 .simple-table {
@@ -1104,6 +1223,36 @@ body {
 
 .table-actions a:hover {
     color: var(--brand);
+}
+
+.extend-deadline-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.extend-deadline-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border: 1px solid #bfdbfe;
+    border-radius: 7px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font: 600 12px "Inter", sans-serif;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.extend-deadline-btn:hover {
+    background: #dbeafe;
+    border-color: #93c5fd;
+}
+
+.extend-deadline-btn:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
 }
 
 
@@ -1273,10 +1422,6 @@ body {
 
     .hamburger-btn {
         display: inline-flex;
-    }
-
-    .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
     }
 
     .ws-admin-grid {

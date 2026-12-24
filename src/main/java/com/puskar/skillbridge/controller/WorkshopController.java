@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.security.Principal;
 import java.time.LocalDate;
@@ -94,6 +95,40 @@ public class WorkshopController {
                 && organizerDao.findByEmailIgnoreCase(principal.getName())
                 .map(Organizer::isApproved)
                 .orElse(false);
+    }
+
+    @PostMapping("/organizer/workshop/{id}/extend-deadline")
+    public String extendDeadline(@PathVariable Long id,
+                                 @RequestParam(name = "newDeadline", required = false) LocalDate newDeadline,
+                                 @RequestParam(name = "days", defaultValue = "30") int days,
+                                 Principal principal) {
+        Organizer currentOrganizer = organizerDao.findByEmailIgnoreCase(principal.getName()).orElse(null);
+        if (currentOrganizer == null || !currentOrganizer.isApproved()) {
+            return "redirect:/organizer/home?error=not-approved";
+        }
+
+        Workshop workshop = workshopService.getWorkshopById(id);
+        if (workshop.getOrganizerAccount() == null
+                || !workshop.getOrganizerAccount().getId().equals(currentOrganizer.getId())) {
+            return "redirect:/organizer/workshop/manage";
+        }
+
+        LocalDate today = LocalDate.now();
+        LocalDate target;
+        if (newDeadline != null) {
+            target = newDeadline.isBefore(today) ? today : newDeadline;
+        } else {
+            LocalDate base = workshop.getDeadline() != null && workshop.getDeadline().isAfter(today)
+                    ? workshop.getDeadline()
+                    : today;
+            int safeDays = Math.max(1, Math.min(days, 365));
+            target = base.plusDays(safeDays);
+        }
+
+        workshop.setDeadline(target);
+        workshop.setUpdatedAt(LocalDate.now());
+        workshopService.updateWorkshop(workshop);
+        return "redirect:/organizer/workshop/manage?extended";
     }
 
     @GetMapping("/organizer/workshop/delete/{id}")

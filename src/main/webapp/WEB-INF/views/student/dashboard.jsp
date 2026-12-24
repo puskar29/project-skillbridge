@@ -185,12 +185,13 @@
 </head>
 
 <body>
-<c:if test="${param.applied != null or param.registered != null}">
+<c:if test="${param.applied != null or param.registered != null or param.cancelled != null}">
     <div class="action-notification" role="status">
         <i class="fa-solid fa-circle-check"></i>
         <span>
             <c:choose>
                 <c:when test="${param.applied != null}">Application submitted successfully.</c:when>
+                <c:when test="${param.cancelled != null}">Application cancelled successfully.</c:when>
                 <c:otherwise>Workshop registration completed successfully.</c:otherwise>
             </c:choose>
         </span>
@@ -217,9 +218,6 @@
                     <p>Welcome back to your student dashboard. Here is what's happening with your applications and
                         workshops.</p>
                     <div class="hero-actions">
-                        <a href="#" class="btn btn-primary btn-sm" onclick="openPage('browse'); return false;">
-                            <i class="fa-solid fa-compass"></i> Browse Opportunities
-                        </a>
                         <a href="${cp}/student/profile" class="btn btn-ghost btn-sm">
                             <i class="fa-solid fa-user"></i> My Profile
                         </a>
@@ -275,6 +273,7 @@
                             <th>Company</th>
                             <th>Applied</th>
                             <th>Status</th>
+                            <th>Action</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -285,11 +284,19 @@
                                     <td><c:out value="${application.internship.company}"/></td>
                                     <td><c:out value="${application.appliedAt}"/></td>
                                     <td><span class="status-${application.status.name().toLowerCase()}"><c:out value="${application.status}"/></span></td>
+                                    <td>
+                                        <c:if test="${application.status.name() != 'CANCELLED'}">
+                                            <form method="post" class="cancel-application-form"
+                                                  action="${cp}/student/applications/${application.id}/cancel">
+                                                <button type="submit" class="btn btn-sm btn-danger">Cancel</button>
+                                            </form>
+                                        </c:if>
+                                    </td>
                                 </tr>
                             </c:if>
                         </c:forEach>
                         <c:if test="${empty applications}">
-                            <tr><td colspan="4">You have not applied to any internships yet.</td></tr>
+                            <tr><td colspan="5">You have not applied to any internships yet.</td></tr>
                         </c:if>
                         </tbody>
                     </table>
@@ -336,70 +343,6 @@
 
         </div>
 
-        <!-- PAGE: BROWSE & APPLY -->
-        <div class="page" id="page-browse">
-            <div class="panel">
-                <div class="panel-header">
-                    <h2>Open Internships</h2>
-                    <span class="badge badge-internship">${empty internships ? 0 : internships.size()} Available</span>
-                </div>
-                <div class="browse-grid">
-                    <c:forEach items="${internships}" var="intern">
-                        <div class="browse-card">
-                            <div class="browse-top">
-                                <span class="badge badge-internship">Internship</span>
-                                <span class="browse-loc"><i class="fa-solid fa-location-dot"></i> <c:out value="${intern.location}"/></span>
-                            </div>
-                            <h3 class="browse-title"><c:out value="${intern.title}"/></h3>
-                            <p class="browse-sub"><c:out value="${intern.company}"/></p>
-                            <div class="browse-meta">
-                                <span><i class="fa-solid fa-briefcase"></i> <c:out value="${intern.type != null ? intern.type.displayName : 'Internship'}"/></span>
-                                <span><i class="fa-regular fa-clock"></i> <c:out value="${intern.duration}"/></span>
-                            </div>
-                            <div class="browse-footer">
-                                <span class="browse-deadline"><i class="fa-regular fa-calendar"></i> Deadline <c:out value="${intern.deadline}"/></span>
-                                <form method="post" action="${cp}/student/internships/${intern.id}/apply">
-                                    <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-paper-plane"></i> Apply</button>
-                                </form>
-                            </div>
-                        </div>
-                    </c:forEach>
-                    <c:if test="${empty internships}"><p>No internships are available right now.</p></c:if>
-                </div>
-            </div>
-
-            <div class="panel">
-                <div class="panel-header">
-                    <h2>Open Workshops</h2>
-                    <span class="badge badge-workshop">${empty workshops ? 0 : workshops.size()} Available</span>
-                </div>
-                <div class="browse-grid">
-                    <c:forEach items="${workshops}" var="workshop">
-                        <div class="browse-card">
-                            <div class="browse-top">
-                                <span class="badge badge-workshop">Workshop</span>
-                                <span class="browse-loc"><i class="fa-solid fa-location-dot"></i> <c:out value="${workshop.location}"/></span>
-                            </div>
-                            <h3 class="browse-title"><c:out value="${workshop.title}"/></h3>
-                            <p class="browse-sub"><c:out value="${workshop.organizer}"/></p>
-                            <div class="browse-meta">
-                                <span><i class="fa-regular fa-clock"></i> <c:out value="${workshop.duration}"/></span>
-                                <span><i class="fa-solid fa-graduation-cap"></i> <c:out value="${workshop.level != null ? workshop.level.displayName : 'All Levels'}"/></span>
-                            </div>
-                            <div class="browse-footer">
-                                <span class="browse-deadline"><i class="fa-regular fa-calendar"></i> Deadline <c:out value="${workshop.deadline}"/></span>
-                                <form method="post" action="${cp}/student/workshops/${workshop.id}/register">
-                                    <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-paper-plane"></i> Register</button>
-                                </form>
-                            </div>
-                        </div>
-                    </c:forEach>
-                    <c:if test="${empty workshops}"><p>No workshops are available right now.</p></c:if>
-                </div>
-            </div>
-
-        </div>
-
 <%--        <!-- PAGE: MY APPLICATIONS -->--%>
         <div class="page" id="page-applications">
             <div class="panel">
@@ -414,6 +357,8 @@
                             <th>Company</th>
                             <th>Applied</th>
                             <th>Status</th>
+                            <th>Interview / Next Steps</th>
+                            <th>Action</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -427,8 +372,20 @@
                 <c:out value="${application.status}"/>
             </span>
                                 </td>
+                                <td class="decision-note-cell"><c:out value="${application.decisionNote}"/></td>
+                                <td>
+                                    <c:if test="${application.status.name() != 'CANCELLED'}">
+                                        <form method="post" class="cancel-application-form"
+                                              action="${cp}/student/applications/${application.id}/cancel">
+                                            <button type="submit" class="btn btn-sm btn-danger">Cancel</button>
+                                        </form>
+                                    </c:if>
+                                </td>
                             </tr>
                         </c:forEach>
+                        <c:if test="${empty applications}">
+                            <tr><td colspan="6">You have not applied to any internships yet.</td></tr>
+                        </c:if>
                         </tbody>
                     </table>
                 </div>
@@ -449,6 +406,7 @@
                             <th>Organizer</th>
                             <th>Registered</th>
                             <th>Status</th>
+                            <th>Workshop Details / Next Steps</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -462,8 +420,12 @@
                 <c:out value="${registration.status}"/>
             </span>
                                 </td>
+                                <td class="decision-note-cell"><c:out value="${registration.decisionNote}"/></td>
                             </tr>
                         </c:forEach>
+                        <c:if test="${empty registrations}">
+                            <tr><td colspan="5">You have not registered for any workshops yet.</td></tr>
+                        </c:if>
                         </tbody>
                     </table>
                 </div>
@@ -598,6 +560,10 @@
     </div>
 </div>
 
+<!-- Confirmation modal used for cancelling applications -->
+<jsp:include page="../organizer/organizer-modal.jsp"></jsp:include>
+<script src="${cp}/assets/js/organizer.js"></script>
+
 <script>
     // Switch page
 
@@ -640,9 +606,6 @@
         if (pageName === "overview") {
             pageTitle.textContent = "Overview";
             pageSubtitle.textContent = "A quick look at your activity";
-        } else if (pageName === "browse") {
-            pageTitle.textContent = "Browse & Apply";
-            pageSubtitle.textContent = "Open internships and workshops";
         } else if (pageName === "applications") {
             pageTitle.textContent = "My Applications";
             pageSubtitle.textContent = "Internships you have applied for";
@@ -1247,6 +1210,26 @@
 
         document.getElementById("personal-edit").style.display = "none";
     }
+
+    // Show the custom modal instead of the browser confirm dialog on Cancel
+    document.querySelectorAll(".cancel-application-form").forEach((form) => {
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            openConfirm(
+                "Cancel this application?",
+                "Are you sure you want to cancel your application? You can apply again before the deadline.",
+                () => form.submit()
+            );
+        });
+    });
+
+    // Open the tab requested by the URL hash (e.g. after cancelling an application)
+    (function () {
+        const tab = window.location.hash.replace("#", "");
+        if (["applications", "registrations", "profile"].includes(tab)) {
+            openPage(tab);
+        }
+    })();
 </script>
 </body>
 

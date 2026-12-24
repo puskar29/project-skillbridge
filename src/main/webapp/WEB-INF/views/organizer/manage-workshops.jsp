@@ -109,7 +109,13 @@
             </td>
             <td>
             <div class="table-actions">
-              <a href="${cp}/organizer/workshop/edit/${workshop.id}" title="Edit"><i class="fa-solid fa-pen"></i></a>
+              <a href="${cp}/organizer/workshop/edit/${workshop.id}" title="Edit (choose a custom deadline)"><i class="fa-solid fa-pen"></i></a>
+              <form method="post" action="${cp}/organizer/workshop/${workshop.id}/extend-deadline" class="extend-deadline-form">
+                <input type="hidden" name="days" value="30">
+                <button type="submit" class="extend-deadline-btn" title="Extend the deadline by 30 days">
+                  <i class="fa-solid fa-calendar-plus"></i> Extend +30d
+                </button>
+              </form>
               <a href="javascript:void(0)"
                  onclick="openConfirm('Delete this workshop?', 'Are you sure you want to delete this record?', function(){ window.location.href='${cp}/organizer/workshop/delete/${workshop.id}'; })"><i class="fa-solid fa-trash"></i>
               </a>
@@ -127,6 +133,22 @@
 
 <!-- Custom yes/no modal (used by delete and status buttons) -->
 <jsp:include page="organizer-modal.jsp"></jsp:include>
+
+<c:if test="${param.extended != null}">
+  <div class="toast show" id="extendedToast">
+    <i class="fa-solid fa-circle-check"></i>
+    <p>Deadline extended by 30 days</p>
+  </div>
+  <script>
+    setTimeout(function () {
+      var toast = document.getElementById("extendedToast");
+      if (toast) {
+        toast.classList.remove("show");
+        setTimeout(function () { toast.remove(); }, 300);
+      }
+    }, 2700);
+  </script>
+</c:if>
 
 
 <!-- Small popup message (showToast in admin.js) -->

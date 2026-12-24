@@ -32,6 +32,10 @@ public class Application {
     @Column(nullable = false)
     private LocalDateTime appliedAt = LocalDateTime.now();
 
+    /** Interview schedule / next steps / rejection reason shared with the student. */
+    @Column(name = "decision_note", length = 1500)
+    private String decisionNote;
+
     public Long getId() {
         return id;
     }
@@ -62,5 +66,13 @@ public class Application {
 
     public LocalDateTime getAppliedAt() {
         return appliedAt;
+    }
+
+    public String getDecisionNote() {
+        return decisionNote;
+    }
+
+    public void setDecisionNote(String decisionNote) {
+        this.decisionNote = decisionNote;
     }
 }

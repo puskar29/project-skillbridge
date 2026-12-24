@@ -32,6 +32,10 @@ public class Registration {
     @Column(nullable = false)
     private LocalDateTime registeredAt = LocalDateTime.now();
 
+    /** Workshop venue / schedule / next steps / cancellation reason shared with the student. */
+    @Column(name = "decision_note", length = 1500)
+    private String decisionNote;
+
     public Long getId() {
         return id;
     }
@@ -62,5 +66,13 @@ public class Registration {
 
     public LocalDateTime getRegisteredAt() {
         return registeredAt;
+    }
+
+    public String getDecisionNote() {
+        return decisionNote;
+    }
+
+    public void setDecisionNote(String decisionNote) {
+        this.decisionNote = decisionNote;
     }
 }

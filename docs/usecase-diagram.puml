@@ -1,0 +1,133 @@
+@startuml SkillBridge-UseCase
+!pragma layout smetana
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam usecase {
+  BackgroundColor #EAF3FF
+  BorderColor #2F6FB0
+  FontColor #17324D
+}
+skinparam actor {
+  BackgroundColor #FFF3D6
+  BorderColor #B8860B
+}
+skinparam package {
+  BackgroundColor #FAFCFF
+  BorderColor #2F6FB0
+}
+
+actor "Student" as Student
+actor "Organizer\n(Company / Institution)" as Organizer
+actor "Super Admin" as Admin
+
+rectangle "SkillBridge Platform" {
+
+  ' ---------- Shared / authentication ----------
+  usecase "Register Account" as UC_Register
+  usecase "Register as Student" as UC_RegStudent
+  usecase "Register as Organizer" as UC_RegOrg
+  usecase "Log In" as UC_Login
+  usecase "Log Out" as UC_Logout
+
+  ' ---------- Student ----------
+  usecase "Browse / Search Opportunities" as UC_Browse
+  usecase "View Opportunity Details" as UC_ViewOpp
+  usecase "Apply for Internship" as UC_Apply
+  usecase "Register for Workshop" as UC_RegisterWS
+  usecase "View Student Dashboard" as UC_StudentDash
+  usecase "View / Edit Profile" as UC_StudentProfile
+  usecase "Upload Profile Photo" as UC_StudentPhoto
+  usecase "Upload Resume" as UC_Resume
+  usecase "Track Application /\nRegistration Status" as UC_Track
+
+  ' ---------- Organizer ----------
+  usecase "View Organizer Dashboard" as UC_OrgDash
+  usecase "View / Edit Organizer Profile" as UC_OrgProfile
+  usecase "Upload Organizer Photo" as UC_OrgPhoto
+  usecase "Create Internship" as UC_AddInt
+  usecase "Update / Delete Internship" as UC_ManageInt
+  usecase "Create Workshop" as UC_AddWS
+  usecase "Update / Delete Workshop" as UC_ManageWS
+  usecase "Review Internship Applications" as UC_Apps
+  usecase "Update Application Status" as UC_AppStatus
+  usecase "Review Workshop Registrations" as UC_Regs
+  usecase "Update Registration Status" as UC_RegStatus
+
+  ' ---------- Super Admin ----------
+  usecase "View Admin Dashboard" as UC_AdminDash
+  usecase "Manage Organizer Accounts" as UC_ManageOrgs
+  usecase "Approve Organizer" as UC_Approve
+  usecase "Reject / Disable Organizer" as UC_Reject
+  usecase "View Student Accounts" as UC_Students
+  usecase "Monitor Platform Statistics" as UC_Stats
+}
+
+' ---------- Generalizations ----------
+UC_RegStudent --|> UC_Register
+UC_RegOrg --|> UC_Register
+
+' ---------- Student associations ----------
+Student --> UC_RegStudent
+Student --> UC_Login
+Student --> UC_Logout
+Student --> UC_Browse
+Student --> UC_ViewOpp
+Student --> UC_Apply
+Student --> UC_RegisterWS
+Student --> UC_StudentDash
+Student --> UC_StudentProfile
+Student --> UC_StudentPhoto
+Student --> UC_Resume
+Student --> UC_Track
+
+' ---------- Organizer associations ----------
+Organizer --> UC_RegOrg
+Organizer --> UC_Login
+Organizer --> UC_Logout
+Organizer --> UC_OrgDash
+Organizer --> UC_OrgProfile
+Organizer --> UC_OrgPhoto
+Organizer --> UC_AddInt
+Organizer --> UC_ManageInt
+Organizer --> UC_AddWS
+Organizer --> UC_ManageWS
+Organizer --> UC_Apps
+Organizer --> UC_AppStatus
+Organizer --> UC_Regs
+Organizer --> UC_RegStatus
+
+' ---------- Super Admin associations ----------
+Admin --> UC_Login
+Admin --> UC_Logout
+Admin --> UC_AdminDash
+Admin --> UC_ManageOrgs
+Admin --> UC_Approve
+Admin --> UC_Reject
+Admin --> UC_Students
+
+' ---------- Include relationships ----------
+UC_StudentDash ..> UC_Track : <<include>>
+UC_AppStatus ..> UC_Apps : <<include>>
+UC_RegStatus ..> UC_Regs : <<include>>
+UC_Approve ..> UC_ManageOrgs : <<include>>
+UC_Reject ..> UC_ManageOrgs : <<include>>
+UC_AdminDash ..> UC_Stats : <<include>>
+
+note right of UC_Login
+  All dashboard, profile and
+  action use cases require
+  the user to be logged in.
+end note
+
+note bottom of UC_AddInt
+  Organizer must be approved
+  by the Super Admin first.
+end note
+
+note bottom of UC_AddWS
+  Organizer must be approved
+  by the Super Admin first.
+end note
+
+@enduml

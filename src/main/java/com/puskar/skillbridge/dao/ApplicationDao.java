@@ -12,6 +12,8 @@ public interface ApplicationDao extends JpaRepository<Application, Long> {
 
     boolean existsByStudentAndInternship(Student student, Internship internship);
 
+    Optional<Application> findByStudentAndInternship(Student student, Internship internship);
+
     List<Application> findByStudentOrderByAppliedAtDesc(Student student);
 
     List<Application> findByInternshipOrganizerIdOrderByAppliedAtDesc(Long organizerId);

@@ -24,7 +24,9 @@ public class CustomUserDetailService implements UserDetailsService {
                 .orElseThrow(() -> new UsernameNotFoundException("User not found with email: " + email));
 
         if (!user.isEnabled()){
-            throw new RuntimeException("Account is disabled");
+            // Treat disabled accounts as a normal authentication failure
+            // (redirect to /login?error) instead of blowing up with HTTP 500.
+            throw new UsernameNotFoundException("Account is disabled: " + email);
         }
 
         return new org.springframework.security.core.userdetails.User(

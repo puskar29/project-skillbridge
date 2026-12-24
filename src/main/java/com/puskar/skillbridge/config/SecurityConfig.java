@@ -1,5 +1,6 @@
 package com.puskar.skillbridge.config;
 
+import com.puskar.skillbridge.dao.UserDao;
 import jakarta.servlet.DispatcherType;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -15,6 +16,12 @@ import org.springframework.security.web.authentication.AuthenticationSuccessHand
 @EnableWebSecurity
 public class SecurityConfig {
 
+    private final UserDao userDao;
+
+    public SecurityConfig(UserDao userDao) {
+        this.userDao = userDao;
+    }
+
     @Bean
     public PasswordEncoder passwordEncoder(){
         return new BCryptPasswordEncoder();
@@ -23,6 +30,9 @@ public class SecurityConfig {
     @Bean
     public AuthenticationSuccessHandler customSuccessHandler(){
         return (request, response, authentication) ->{
+            userDao.findByEmailIgnoreCase(authentication.getName())
+                    .ifPresent(user -> SessionUser.set(request.getSession(), user));
+
             var roles = authentication.getAuthorities().stream()
                     .map(GrantedAuthority::getAuthority)
                     .toList();
@@ -60,6 +70,7 @@ public class SecurityConfig {
                         .usernameParameter("email")
                         .passwordParameter("password")
                         .successHandler(customSuccessHandler())
+                        .failureUrl("/login?error")
                         .permitAll()
                 )
 

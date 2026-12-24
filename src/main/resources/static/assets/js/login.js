@@ -46,7 +46,7 @@ const validateEmail = () => {
 const validatePassword = () => {
     const error = document.getElementById("password-error");
 
-    if (password.value.trim() === "") {
+    if (password.value === "") {
         error.textContent = "Please enter your password.";
         password.closest(".field").classList.add("has-error");
         return false;
@@ -105,5 +105,20 @@ form.addEventListener("submit", (event) => {
         return;
     }
 
+    email.value = email.value.trim();
     form.submit();
 });
+
+// Clean up one-time login feedback query params without removing the message
+(function () {
+    const params = new URLSearchParams(window.location.search);
+    if (!params.has("logout") && !params.has("error") && !params.has("registered")) return;
+    params.delete("logout");
+    params.delete("error");
+    params.delete("registered");
+    const qs = params.toString();
+    const cleanUrl = window.location.pathname
+        + (qs ? "?" + qs : "")
+        + window.location.hash;
+    window.history.replaceState(null, "", cleanUrl);
+})();

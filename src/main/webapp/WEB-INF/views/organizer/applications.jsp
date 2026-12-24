@@ -91,7 +91,7 @@
           </thead>
           <tbody id="appsBody">
           <c:forEach items="${applications}" var="application">
-            <tr>
+            <tr data-status="${application.status.name().toLowerCase()}">
               <td>
                 <strong>
                   <c:out value="${application.student.firstName}"/>
@@ -112,34 +112,44 @@
               </td>
               <td><c:out value="${application.appliedAt}"/></td>
               <td>
-            <span class="status-${application.status.name().toLowerCase()}">
-                <c:out value="${application.status}"/>
-            </span>
+                <span class="status-${application.status.name().toLowerCase()}">
+                  <c:out value="${application.status}"/>
+                </span>
+                <c:if test="${not empty application.decisionNote}">
+                  <div class="decision-note-text"><c:out value="${application.decisionNote}"/></div>
+                </c:if>
               </td>
               <td>
-                <div class="decision-actions">
-                <form method="post" class="decision-form"
-                      action="${cp}/organizer/applications/${application.id}/status">
-                  <input type="hidden"
-                         name="status"
-                         value="APPROVED">
-                  <button type="submit" class="decision-btn decision-approve" title="Approve">
-                    <i class="fa-solid fa-check"></i>
-                    <span>Approve</span>
-                  </button>
-                </form>
-
-                <form method="post" class="decision-form"
-                      action="${cp}/organizer/applications/${application.id}/status">
-                  <input type="hidden"
-                         name="status"
-                         value="REJECTED">
-                  <button type="submit" class="decision-btn decision-reject" title="Reject">
-                    <i class="fa-solid fa-xmark"></i>
-                    <span>Reject</span>
-                  </button>
-                </form>
-                </div>
+                <c:if test="${application.status.name() == 'PENDING'}">
+                  <form method="post" class="decision-form"
+                        action="${cp}/organizer/applications/${application.id}/status">
+                    <input type="text" name="decisionNote" class="decision-note-input"
+                           placeholder="Interview date / next steps / reason (optional)" maxlength="1500">
+                    <div class="decision-actions">
+                      <button type="submit" name="status" value="APPROVED"
+                              class="decision-btn decision-approve" title="Approve and email student">
+                        <i class="fa-solid fa-check"></i>
+                        <span>Approve</span>
+                      </button>
+                      <button type="submit" name="status" value="REJECTED"
+                              class="decision-btn decision-reject" title="Reject and email student">
+                        <i class="fa-solid fa-xmark"></i>
+                        <span>Reject</span>
+                      </button>
+                    </div>
+                  </form>
+                </c:if>
+                <c:if test="${application.status.name() == 'APPROVED'}">
+                  <form method="post" class="decision-form"
+                        action="${cp}/organizer/applications/${application.id}/note">
+                    <input type="text" name="decisionNote" class="decision-note-input"
+                           placeholder="Interview date / venue / next steps to email..." maxlength="1500" required>
+                    <button type="submit" class="decision-btn decision-send" title="Email interview details to student">
+                      <i class="fa-solid fa-paper-plane"></i>
+                      <span>Send Details</span>
+                    </button>
+                  </form>
+                </c:if>
               </td>
             </tr>
           </c:forEach>

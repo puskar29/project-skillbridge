@@ -8,8 +8,7 @@
 <header class="navbar">
   <div class="nav-inner">
     <a href="${cp}/index" class="logo">
-      <img src="${cp}/assets/images/logo-skillbridge.png" alt="logo">
-      <span class="logo-text">Skill<span>Bridge</span></span>
+      <img src="${cp}/assets/images/logo-skillbridge.png" alt="SkillBridge">
     </a>
     <nav class="nav-links">
       <a href="${cp}/index" class="nav-link active">Home</a>
@@ -85,6 +84,20 @@
           </form>
         </c:when>
 
+        <%-- Logged-in admin (on public pages) --%>
+        <c:when test="${not empty currentUser and currentUser.role == 'ADMIN'}">
+          <a href="${cp}/admin/home" class="profile-link">
+            <img src="${cp}/assets/images/pfp.png" alt="Admin profile" class="navbar-profile-image">
+            <span class="navbar-profile-name">${currentUser.firstName}</span>
+          </a>
+          <form method="post" action="${cp}/logout" class="logout-form">
+            <button type="submit" class="logout-btn">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              <span>Logout</span>
+            </button>
+          </form>
+        </c:when>
+
         <%-- Guest user --%>
         <c:otherwise>
           <a href="${cp}/login" class="login-btn">Login</a>
@@ -118,3 +131,4 @@
     </nav>
   </div>
 </header>
+<script src="${cp}/assets/js/logout-confirm.js"></script>

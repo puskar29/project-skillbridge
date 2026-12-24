@@ -34,8 +34,11 @@
   </ul>
 
   <div class="sidebar-logout">
-    <a href="${cp}/login">
-      <i class="fa-solid fa-right-from-bracket"></i> Logout
-    </a>
+    <form method="post" action="${cp}/logout" class="logout-form">
+      <button type="submit">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </form>
   </div>
 </aside>
+<script src="${cp}/assets/js/logout-confirm.js"></script>

@@ -92,7 +92,17 @@
               <span class="opp-deadline"><i class="fa-regular fa-calendar"></i> Deadline: <c:out value="${intern.deadline}" /></span>
               <c:choose>
                 <c:when test="${not empty student}">
-                  <form method="post" action="${cp}/student/internships/${intern.id}/apply" class="inline-form">
+                  <form method="post"
+                        action="${cp}/student/internships/${intern.id}/apply"
+                        class="inline-form confirm-action"
+                        data-requires-resume="true"
+                        data-has-resume="${not empty student.resumeFile}"
+                        data-resume-url="${cp}/student/profile#resume"
+                        data-item-title="<c:out value='${intern.title}'/>"
+                        data-confirm-action="apply for"
+                        data-confirm-title="Confirm Application"
+                        data-confirm-message="Are you sure you want to apply for this internship?"
+                        data-confirm-label="Yes, Apply">
                     <button type="submit" class="in-apply">Apply <i class="fa-solid fa-arrow-right"></i></button>
                   </form>
                 </c:when>
@@ -136,6 +146,7 @@
 <jsp:include page="footer.jsp"></jsp:include>
 
 <script src="${cp}/assets/js/navbar.js"></script>
+<script src="${cp}/assets/js/confirm-modal.js"></script>
 <script src="${cp}/assets/js/filters.js"></script>
 
 </body>

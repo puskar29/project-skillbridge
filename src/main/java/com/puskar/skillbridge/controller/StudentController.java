@@ -1,5 +1,6 @@
 package com.puskar.skillbridge.controller;
 
+import com.puskar.skillbridge.config.SessionUser;
 import com.puskar.skillbridge.dao.ApplicationDao;
 import com.puskar.skillbridge.dao.RegistrationDao;
 import com.puskar.skillbridge.dao.StudentDao;
@@ -7,6 +8,7 @@ import com.puskar.skillbridge.model.Student;
 import com.puskar.skillbridge.service.InternshipService;
 import com.puskar.skillbridge.service.UploadService;
 import com.puskar.skillbridge.service.WorkshopService;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,6 +19,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.security.Principal;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
@@ -86,7 +89,8 @@ public class StudentController {
     @PostMapping({"/student/profile/update", "/studnet/profile/update"})
     public String updateProfile(@ModelAttribute Student studentForm,
                                 @RequestParam(required = false) String skillsInput,
-                                Principal principal){
+                                Principal principal,
+                                HttpSession session){
         if (principal == null) return "redirect:/login";
 
         Student student = studentDao.findByEmailIgnoreCase(principal.getName()).orElseThrow();
@@ -101,23 +105,28 @@ public class StudentController {
         student.setGender(studentForm.getGender());
 
         if (skillsInput != null) {
-            List<String> skillList = Arrays.stream(skillsInput.split(","))
-                    .map(String::trim)
-                    .filter(s -> !s.isEmpty())
-                    .toList();
+            List<String> skillList = new ArrayList<>();
+            for (String skill : skillsInput.split(",")) {
+                String trimmed = skill.trim();
+                if (!trimmed.isEmpty() && !skillList.contains(trimmed)) {
+                    skillList.add(trimmed);
+                }
+            }
             student.setSkills(skillList);
         } else if (studentForm.getSkills() != null && !studentForm.getSkills().isEmpty()) {
             student.setSkills(studentForm.getSkills());
         }
 
         studentDao.save(student);
+        SessionUser.set(session, student);
         return "redirect:/student/profile?success";
     }
 
     @PostMapping("/student/profile/photo")
     public String uploadStudentPhoto(
             @RequestParam("profileImage") MultipartFile imageFile,
-            Principal principal) {
+            Principal principal,
+            HttpSession session) {
 
         if (principal == null) {
             return "redirect:/login";
@@ -132,6 +141,7 @@ public class StudentController {
         if (fileName != null) {
             student.setProfileImage(fileName);
             studentDao.save(student);
+            SessionUser.set(session, student);
         }
 
         return "redirect:/student/profile";
@@ -140,7 +150,8 @@ public class StudentController {
     @PostMapping("/student/profile/resume")
     public String uploadResume(
             @RequestParam("resumeFile") MultipartFile resumeFile,
-            Principal principal) {
+            Principal principal,
+            HttpSession session) {
         if (principal == null) {
             return "redirect:/login";
         }
@@ -150,6 +161,7 @@ public class StudentController {
         if (fileName != null) {
             student.setResumeFile(fileName);
             studentDao.save(student);
+            SessionUser.set(session, student);
             return "redirect:/student/profile?resumeSuccess";
         }
 

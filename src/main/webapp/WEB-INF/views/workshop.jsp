@@ -82,7 +82,12 @@
                   <c:when test="${not empty student}">
                     <form method="post"
                           action="${cp}/student/workshops/${ws.id}/register"
-                          class="inline-form">
+                          class="inline-form confirm-action"
+                          data-item-title="<c:out value='${ws.title}'/>"
+                          data-confirm-action="register for"
+                          data-confirm-title="Confirm Registration"
+                          data-confirm-message="Are you sure you want to register for this workshop?"
+                          data-confirm-label="Yes, Register">
                       <button type="submit" class="opp-apply">
                         Register <i class="fa-solid fa-arrow-right"></i>
                       </button>
@@ -132,6 +137,7 @@
 <jsp:include page="footer.jsp"></jsp:include>
 
 <script src="${cp}/assets/js/navbar.js"></script>
+<script src="${cp}/assets/js/confirm-modal.js"></script>
 <script src="${cp}/assets/js/filters.js"></script>
 </body>
 

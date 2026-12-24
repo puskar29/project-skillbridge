@@ -4,7 +4,7 @@
   <jsp:include page="student-sidebar.jsp">
     <jsp:param name="activePage" value="overview" />
   </jsp:include>
-  activePage values: overview | browse | applications | registrations | profile
+  activePage values: overview | applications | registrations | profile
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
@@ -57,11 +57,16 @@
     border-top-color: rgba(255, 255, 255, 0.15);
   }
 
-  .sidebar.student-sidebar .sidebar-logout a {
+  .sidebar.student-sidebar .sidebar-logout .logout-form {
+    display: block;
+    width: 100%;
+  }
+
+  .sidebar.student-sidebar .sidebar-logout button {
     color: #ffcdd2;
   }
 
-  .sidebar.student-sidebar .sidebar-logout a:hover {
+  .sidebar.student-sidebar .sidebar-logout button:hover {
     background: rgba(239, 68, 68, 0.2);
     color: #ffffff;
   }
@@ -84,9 +89,6 @@
     <a href="${cp}/student/dashboard" class="nav-item ${ap == 'overview' ? 'active' : ''}" data-page="overview" onclick="if(typeof openPage === 'function'){openPage('overview'); return false;}">
       <i class="fa-solid fa-table-cells"></i> Overview
     </a>
-    <a href="${cp}/student/dashboard#browse" class="nav-item ${ap == 'browse' ? 'active' : ''}" data-page="browse" onclick="if(typeof openPage === 'function'){openPage('browse'); return false;}">
-      <i class="fa-solid fa-compass"></i> Browse &amp; Apply
-    </a>
 
     <div class="sidebar-label">My Activity</div>
     <a href="${cp}/student/dashboard#applications" class="nav-item ${ap == 'applications' ? 'active' : ''}" data-page="applications" onclick="if(typeof openPage === 'function'){openPage('applications'); return false;}">
@@ -103,8 +105,11 @@
   </nav>
 
   <div class="sidebar-logout">
-    <a href="${cp}/login">
-      <i class="fa-solid fa-right-from-bracket"></i> Logout
-    </a>
+    <form method="post" action="${cp}/logout" class="logout-form">
+      <button type="submit">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </form>
   </div>
 </aside>
+<script src="${cp}/assets/js/logout-confirm.js"></script>

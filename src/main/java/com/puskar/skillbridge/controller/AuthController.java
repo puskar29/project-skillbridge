@@ -10,11 +10,15 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Controller
 public class AuthController {
@@ -29,13 +33,38 @@ public class AuthController {
 
 
     @GetMapping("/signup")
-    public String signupPage() {
-        return "signup";
+    public String signupPage(Authentication authentication) {
+        return redirectIfAuthenticated(authentication, "signup");
     }
 
     @GetMapping("/login")
-    public String loginPage() {
-        return "login";
+    public String loginPage(Authentication authentication) {
+        return redirectIfAuthenticated(authentication, "login");
+    }
+
+    private String redirectIfAuthenticated(Authentication authentication, String page) {
+        if (authentication == null || !authentication.isAuthenticated()
+                || authentication.getAuthorities().stream()
+                .anyMatch(authority -> "ROLE_ANONYMOUS".equals(authority.getAuthority()))) {
+            return page;
+        }
+
+        if (hasRole(authentication, "ROLE_ADMIN")) {
+            return "redirect:/admin/home";
+        }
+        if (hasRole(authentication, "ROLE_ORGANIZER")) {
+            return "redirect:/organizer/home";
+        }
+        if (hasRole(authentication, "ROLE_STUDENT")) {
+            return "redirect:/student/dashboard";
+        }
+        return "redirect:/";
+    }
+
+    private boolean hasRole(Authentication authentication, String role) {
+        return authentication.getAuthorities().stream()
+                .map(GrantedAuthority::getAuthority)
+                .anyMatch(role::equals);
     }
 
     @PostMapping("/auth/register")
@@ -119,11 +148,11 @@ public class AuthController {
             }
 
             List<String> skillList = skills == null || skills.isBlank()
-                    ? List.of()
+                    ? new ArrayList<>()
                     : Arrays.stream(skills.split(","))
                             .map(String::trim)
                             .filter(skill -> !skill.isEmpty())
-                            .toList();
+                            .collect(Collectors.toList());
 
             user = Student.fromSignup(
                     trim(firstName),

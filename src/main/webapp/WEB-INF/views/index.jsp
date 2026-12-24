@@ -175,7 +175,17 @@
                     <span class="opp-deadline"><i class="fa-regular fa-calendar"></i> Deadline: <c:out value="${intern.deadline}"/></span>
                     <c:choose>
                         <c:when test="${not empty student}">
-                            <form method="post" action="${cp}/student/internships/${intern.id}/apply" class="inline-form confirm-action" data-confirm-message="Are you sure you want to apply for this internship?">
+                            <form method="post"
+                                  action="${cp}/student/internships/${intern.id}/apply"
+                                  class="inline-form confirm-action"
+                                  data-requires-resume="true"
+                                  data-has-resume="${not empty student.resumeFile}"
+                                  data-resume-url="${cp}/student/profile#resume"
+                                  data-item-title="<c:out value='${intern.title}'/>"
+                                  data-confirm-action="apply for"
+                                  data-confirm-title="Confirm Application"
+                                  data-confirm-message="Are you sure you want to apply for this internship?"
+                                  data-confirm-label="Yes, Apply">
                                 <button type="submit" class="opp-apply">Apply <i class="fa-solid fa-arrow-right"></i></button>
                             </form>
                         </c:when>
@@ -202,7 +212,14 @@
                     <span class="opp-deadline"><i class="fa-regular fa-calendar"></i> Deadline: <c:out value="${workshop.deadline}"/></span>
                     <c:choose>
                         <c:when test="${not empty student}">
-                            <form method="post" action="${cp}/student/workshops/${workshop.id}/register" class="inline-form confirm-action" data-confirm-message="Are you sure you want to register for this workshop?">
+                            <form method="post"
+                                  action="${cp}/student/workshops/${workshop.id}/register"
+                                  class="inline-form confirm-action"
+                                  data-item-title="<c:out value='${workshop.title}'/>"
+                                  data-confirm-action="register for"
+                                  data-confirm-title="Confirm Registration"
+                                  data-confirm-message="Are you sure you want to register for this workshop?"
+                                  data-confirm-label="Yes, Register">
                                 <button type="submit" class="opp-apply">Register <i class="fa-solid fa-arrow-right"></i></button>
                             </form>
                         </c:when>
@@ -226,17 +243,6 @@
         </c:if>
     </div>
 </section>
-<div class="confirm-modal is-hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
-    <div class="confirm-backdrop" data-confirm-cancel></div>
-    <div class="confirm-dialog">
-        <h2 id="confirmTitle">Please confirm</h2>
-        <p id="confirmMessage">Are you sure?</p>
-        <div class="confirm-actions">
-            <button type="button" class="confirm-cancel" data-confirm-cancel>Cancel</button>
-            <button type="button" class="confirm-submit" id="confirmSubmit">Confirm</button>
-        </div>
-    </div>
-</div>
 <jsp:include page="footer.jsp"></jsp:include>
 <script src="${cp}/assets/js/navbar.js"></script>
 <script src="${cp}/assets/js/confirm-modal.js"></script>

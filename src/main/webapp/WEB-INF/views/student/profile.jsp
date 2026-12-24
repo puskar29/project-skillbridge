@@ -233,6 +233,26 @@
       text-decoration: underline;
     }
 
+    .resume-missing {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 14px 16px;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      background: #fffbeb;
+      color: #92400e;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .resume-missing i {
+      font-size: 20px;
+      color: #d97706;
+      flex-shrink: 0;
+    }
+
     .resume-upload-label {
       display: block;
       margin-bottom: 8px;
@@ -438,18 +458,26 @@
         </c:choose>
       </section>
 
-      <section class="simple-section">
+      <section class="simple-section" id="resume">
         <h2>Resume</h2>
         <div class="resume-card">
-          <c:if test="${not empty student.resumeFile}">
-            <div class="resume-current">
-              <i class="fa-solid fa-file-pdf"></i>
-              <div>
-                <strong>Your resume is uploaded</strong>
-                <a href="${cp}/uploads/resumes/${student.resumeFile}" target="_blank" rel="noopener">View current PDF</a>
+          <c:choose>
+            <c:when test="${not empty student.resumeFile}">
+              <div class="resume-current">
+                <i class="fa-solid fa-file-pdf"></i>
+                <div>
+                  <strong>Your resume is uploaded</strong>
+                  <a href="${cp}/uploads/resumes/${student.resumeFile}" target="_blank" rel="noopener">View current PDF</a>
+                </div>
               </div>
-            </div>
-          </c:if>
+            </c:when>
+            <c:otherwise>
+              <div class="resume-missing" role="alert">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span>You have not uploaded a resume yet. Upload a PDF resume below to apply for internships.</span>
+              </div>
+            </c:otherwise>
+          </c:choose>
           <form method="post" action="${cp}/student/profile/resume" enctype="multipart/form-data">
             <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
             <label class="resume-upload-label" for="resumeFile">Choose a PDF resume</label>

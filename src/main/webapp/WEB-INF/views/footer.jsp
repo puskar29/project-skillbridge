@@ -9,16 +9,16 @@
   <div class="footer-inner">
     <div class="footer-brand">
       <a href="${cp}/index" class="logo">
-        <img src="${cp}/assets/images/logo-skillbridge.png" alt="SkillBridge logo">
-        <span class="logo-text">Skill<span>Bridge</span></span>
+        <img src="${cp}/assets/images/logo-skillbridge.png" alt="SkillBridge">
       </a>
       <p>Bridging students to real-world opportunities — internships, workshops, hackathons and more.</p>
-      <div class="footer-social">
-        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
-        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
-        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <div class="footer-social" aria-label="Social links (coming soon)">
+        <span class="footer-social-placeholder" title="Facebook page coming soon" aria-label="Facebook (coming soon)"><i class="fa-brands fa-facebook"></i></span>
+        <span class="footer-social-placeholder" title="Twitter page coming soon" aria-label="Twitter (coming soon)"><i class="fa-brands fa-x-twitter"></i></span>
+        <span class="footer-social-placeholder" title="LinkedIn page coming soon" aria-label="LinkedIn (coming soon)"><i class="fa-brands fa-linkedin"></i></span>
+        <span class="footer-social-placeholder" title="Instagram page coming soon" aria-label="Instagram (coming soon)"><i class="fa-brands fa-instagram"></i></span>
       </div>
+      <p class="footer-note">Social profiles coming soon.</p>
     </div>
 
     <div class="footer-col">
@@ -36,17 +36,17 @@
       <ul>
         <li><a href="${cp}/about">About Us</a></li>
         <li><a href="${cp}/contact">Contact</a></li>
-        <li><a href="#">Careers</a></li>
-        <li><a href="#">Blog</a></li>
+        <li><span class="footer-placeholder" title="Coming soon">Careers <small>Soon</small></span></li>
+        <li><span class="footer-placeholder" title="Coming soon">Blog <small>Soon</small></span></li>
       </ul>
     </div>
 
     <div class="footer-col">
       <h4>Legal</h4>
       <ul>
-        <li><a href="#">Terms of Service</a></li>
-        <li><a href="#">Privacy Policy</a></li>
-        <li><a href="#">Cookie Policy</a></li>
+        <li><span class="footer-placeholder" title="Coming soon">Terms of Service <small>Soon</small></span></li>
+        <li><span class="footer-placeholder" title="Coming soon">Privacy Policy <small>Soon</small></span></li>
+        <li><span class="footer-placeholder" title="Coming soon">Cookie Policy <small>Soon</small></span></li>
       </ul>
     </div>
   </div>

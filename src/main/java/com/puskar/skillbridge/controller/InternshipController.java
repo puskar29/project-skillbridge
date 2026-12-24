@@ -112,6 +112,40 @@ public class InternshipController {
         return "redirect:/organizer/internship/manage?updated";
     }
 
+    @PostMapping("/organizer/internship/{id}/extend-deadline")
+    public String extendDeadline(@PathVariable Long id,
+                                 @RequestParam(name = "newDeadline", required = false) LocalDate newDeadline,
+                                 @RequestParam(name = "days", defaultValue = "30") int days,
+                                 Principal principal) {
+        Organizer currentOrganizer = organizerDao.findByEmailIgnoreCase(principal.getName()).orElse(null);
+        if (currentOrganizer == null || !currentOrganizer.isApproved()) {
+            return "redirect:/organizer/home?error=not-approved";
+        }
+
+        Internship internship = internshipService.getInternshipById(id);
+        if (internship.getOrganizer() == null
+                || !internship.getOrganizer().getId().equals(currentOrganizer.getId())) {
+            return "redirect:/organizer/internship/manage";
+        }
+
+        LocalDate today = LocalDate.now();
+        LocalDate target;
+        if (newDeadline != null) {
+            target = newDeadline.isBefore(today) ? today : newDeadline;
+        } else {
+            LocalDate base = internship.getDeadline() != null && internship.getDeadline().isAfter(today)
+                    ? internship.getDeadline()
+                    : today;
+            int safeDays = Math.max(1, Math.min(days, 365));
+            target = base.plusDays(safeDays);
+        }
+
+        internship.setDeadline(target);
+        internship.setUpdatedAt(LocalDate.now());
+        internshipService.updateInternship(internship);
+        return "redirect:/organizer/internship/manage?extended";
+    }
+
     private boolean isApproved(Principal principal) {
         return principal != null
                 && organizerDao.findByEmailIgnoreCase(principal.getName())

@@ -58,23 +58,37 @@
               <td><c:out value="${registration.student.email}"/></td>
               <td><c:out value="${registration.workshop.title}"/></td>
               <td><c:out value="${registration.registeredAt}"/></td>
-              <td><span class="status-${registration.status.name().toLowerCase()}"><c:out value="${registration.status}"/></span></td>
+              <td>
+                <span class="status-${registration.status.name().toLowerCase()}"><c:out value="${registration.status}"/></span>
+                <c:if test="${not empty registration.decisionNote}">
+                  <div class="decision-note-text"><c:out value="${registration.decisionNote}"/></div>
+                </c:if>
+              </td>
               <td>
                 <c:if test="${registration.status.name() == 'PENDING'}">
-                  <div class="decision-actions">
                   <form method="post" class="decision-form" action="${cp}/organizer/registrations/${registration.id}/status">
-                    <input type="hidden" name="status" value="CONFIRMED">
-                    <button type="submit" class="decision-btn decision-approve" title="Confirm">
-                      <i class="fa-solid fa-check"></i><span>Confirm</span>
+                    <input type="text" name="decisionNote" class="decision-note-input"
+                           placeholder="Venue / schedule / reason (optional)" maxlength="1500">
+                    <div class="decision-actions">
+                      <button type="submit" name="status" value="CONFIRMED"
+                              class="decision-btn decision-approve" title="Confirm and email student">
+                        <i class="fa-solid fa-check"></i><span>Confirm</span>
+                      </button>
+                      <button type="submit" name="status" value="CANCELLED"
+                              class="decision-btn decision-reject" title="Cancel and email student">
+                        <i class="fa-solid fa-xmark"></i><span>Cancel</span>
+                      </button>
+                    </div>
+                  </form>
+                </c:if>
+                <c:if test="${registration.status.name() == 'CONFIRMED'}">
+                  <form method="post" class="decision-form" action="${cp}/organizer/registrations/${registration.id}/note">
+                    <input type="text" name="decisionNote" class="decision-note-input"
+                           placeholder="Workshop venue / schedule / next steps..." maxlength="1500" required>
+                    <button type="submit" class="decision-btn decision-send" title="Email workshop details to student">
+                      <i class="fa-solid fa-paper-plane"></i><span>Send Details</span>
                     </button>
                   </form>
-                  <form method="post" class="decision-form" action="${cp}/organizer/registrations/${registration.id}/status">
-                    <input type="hidden" name="status" value="CANCELLED">
-                    <button type="submit" class="decision-btn decision-reject" title="Cancel">
-                      <i class="fa-solid fa-xmark"></i><span>Cancel</span>
-                    </button>
-                  </form>
-                  </div>
                 </c:if>
               </td>
             </tr>

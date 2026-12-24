@@ -50,13 +50,28 @@
       <h1 class="auth-title">Welcome back</h1>
       <p class="auth-sub">Log in to your account</p>
 
-      <c:if test="${param.registered == 'true'}">
-        <div class="mb-4 rounded-lg bg-green-50 px-4 py-3 text-sm text-green-700">
-          Account created successfully. You can log in now.
-        </div>
-      </c:if>
+      <c:choose>
+        <c:when test="${param.logout == 'true'}">
+          <div class="sb-banner" role="status">
+            <i class="fa-solid fa-circle-check banner-icon" aria-hidden="true"></i>
+            <span class="banner-text">You have been logged out successfully.</span>
+          </div>
+        </c:when>
+        <c:when test="${param.registered == 'true'}">
+          <div class="sb-banner" role="status">
+            <i class="fa-solid fa-circle-check banner-icon" aria-hidden="true"></i>
+            <span class="banner-text">Account created successfully. You can log in now.</span>
+          </div>
+        </c:when>
+        <c:when test="${param.error != null}">
+          <div class="sb-banner error" role="alert">
+            <i class="fa-solid fa-circle-exclamation banner-icon" aria-hidden="true"></i>
+            <span class="banner-text">Invalid email or password, or your account is disabled. Please try again.</span>
+          </div>
+        </c:when>
+      </c:choose>
 
-      <!-- No backend — js/login.js handles submit -->
+      <!-- Spring Security handles POST /login; js/login.js validates before submit -->
       <form id="loginForm" method="post" action="${cp}/login" >
 
         <div class="field">

@@ -7,6 +7,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -57,11 +58,19 @@ public class WorkshopServiceImp implements WorkshopService {
 
     @Override
     public List<Workshop> getActiveWorkshops() {
-        return workshopDao.findByActiveTrueOrderByCreatedAtDesc();
+        return hideExpired(workshopDao.findByActiveTrueOrderByCreatedAtDesc());
     }
 
     @Override
     public List<Workshop> searchActive(String keyword) {
-        return workshopDao.searchActive(keyword);
+        return hideExpired(workshopDao.searchActive(keyword));
+    }
+
+    /** Closed listings disappear everywhere instead of showing an "Expired" card. */
+    private List<Workshop> hideExpired(List<Workshop> workshops) {
+        LocalDate today = LocalDate.now();
+        return workshops.stream()
+                .filter(w -> w.getDeadline() == null || !w.getDeadline().isBefore(today))
+                .toList();
     }
 }

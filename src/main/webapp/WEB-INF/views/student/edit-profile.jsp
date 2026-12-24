@@ -133,11 +133,11 @@
             <label for="studyYear">Year of Study</label>
             <select id="studyYear" name="studyYear">
               <option value="">Select year of study</option>
-              <option value="1" ${student.studyYear == '1' ? 'selected' : ''}>1st Year</option>
-              <option value="2" ${student.studyYear == '2' ? 'selected' : ''}>2nd Year</option>
-              <option value="3" ${student.studyYear == '3' ? 'selected' : ''}>3rd Year</option>
-              <option value="4" ${student.studyYear == '4' ? 'selected' : ''}>4th Year</option>
-              <option value="5+" ${student.studyYear == '5+' ? 'selected' : ''}>5th Year+</option>
+              <option value="1" ${student.studyYear == '1' or student.studyYear == '1st Year' ? 'selected' : ''}>1st Year</option>
+              <option value="2" ${student.studyYear == '2' or student.studyYear == '2nd Year' ? 'selected' : ''}>2nd Year</option>
+              <option value="3" ${student.studyYear == '3' or student.studyYear == '3rd Year' ? 'selected' : ''}>3rd Year</option>
+              <option value="4" ${student.studyYear == '4' or student.studyYear == '4th Year' ? 'selected' : ''}>4th Year</option>
+              <option value="5+" ${student.studyYear == '5+' or student.studyYear == '5th Year+' ? 'selected' : ''}>5th Year+</option>
               <option value="GRADUATE" ${student.studyYear == 'GRADUATE' ? 'selected' : ''}>Graduate</option>
             </select>
           </div>

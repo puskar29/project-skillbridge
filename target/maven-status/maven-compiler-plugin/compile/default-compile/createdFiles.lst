@@ -14,6 +14,7 @@ com/puskar/skillbridge/controller/HomeController.class
 com/puskar/skillbridge/service/WorkshopServiceImp.class
 com/puskar/skillbridge/controller/StudentController.class
 com/puskar/skillbridge/model/Role.class
+com/puskar/skillbridge/service/EmailService.class
 com/puskar/skillbridge/model/Internship.class
 com/puskar/skillbridge/config/SecurityConfig.class
 com/puskar/skillbridge/dao/StudentDao.class
@@ -27,5 +28,4 @@ com/puskar/skillbridge/service/InternshipServiceImp.class
 com/puskar/skillbridge/model/Organizer.class
 com/puskar/skillbridge/model/EmployeeType.class
 com/puskar/skillbridge/model/Student.class
-com/puskar/skillbridge/config/CurrentUserModelAdvice.class
 com/puskar/skillbridge/dao/UserDao.class

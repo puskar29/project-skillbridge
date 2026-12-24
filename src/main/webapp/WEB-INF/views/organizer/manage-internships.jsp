@@ -166,7 +166,13 @@
             </td>
             <td>
               <div class="table-actions">
-                <a href="${cp}/organizer/internship/edit/${intern.id}" title="Edit"><i class="fa-solid fa-pen"></i></a>
+                <a href="${cp}/organizer/internship/edit/${intern.id}" title="Edit (choose a custom deadline)"><i class="fa-solid fa-pen"></i></a>
+                <form method="post" action="${cp}/organizer/internship/${intern.id}/extend-deadline" class="extend-deadline-form">
+                  <input type="hidden" name="days" value="30">
+                  <button type="submit" class="extend-deadline-btn" title="Extend the deadline by 30 days">
+                    <i class="fa-solid fa-calendar-plus"></i> Extend +30d
+                  </button>
+                </form>
                 <a href="javascript:void(0)"
                    onclick="openConfirm('Delete this internship?', 'Are you sure you want to delete this record?', function(){ window.location.href='${cp}/organizer/internship/delete/${intern.id}'; })"><i class="fa-solid fa-trash"></i>
                 </a>
@@ -189,10 +195,16 @@
 <!-- Custom yes/no modal (used by delete and status buttons) -->
 <jsp:include page="organizer-modal.jsp"></jsp:include>
 
-<c:if test="${param.success != null}">
+<c:if test="${param.success != null or param.updated != null or param.extended != null}">
   <div class="toast show" id="savedToast">
     <i class="fa-solid fa-circle-check"></i>
-    <p>Workshop saved successfully</p>
+    <p>
+      <c:choose>
+        <c:when test="${param.extended != null}">Deadline extended by 30 days</c:when>
+        <c:when test="${param.updated != null}">Internship updated successfully</c:when>
+        <c:otherwise>Internship saved successfully</c:otherwise>
+      </c:choose>
+    </p>
   </div>
   <script>
     setTimeout(function () {

@@ -66,7 +66,7 @@ public class Student extends User {
         student.setMajor(major);
         student.setGraduationYear(graduationYear);
         student.setStudyYear(studyYear);
-        student.setSkills(skills == null ? new ArrayList<>() : skills);
+        student.setSkills(skills);
         return student;
     }
 
@@ -123,6 +123,8 @@ public class Student extends User {
     }
 
     public void setSkills(List<String> skills) {
-        this.skills = skills;
+        // Hibernate merge() clears/replaces @ElementCollection elements, so the
+        // collection must always be mutable (Stream.toList() returns an immutable list).
+        this.skills = skills == null ? new ArrayList<>() : new ArrayList<>(skills);
     }
 }

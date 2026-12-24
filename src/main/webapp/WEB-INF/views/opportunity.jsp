@@ -2,7 +2,7 @@
   Created by IntelliJ IDEA.
   User: puskarthapamagar
   Date: 10/10/2026
-  Time: 6:24 PM
+  Time: 6:24 PM
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
@@ -41,6 +41,7 @@
 <body class="font-['Poppins']">
 <jsp:include page="navbar.jsp"></jsp:include>
 
+<!-- Single compact hero so filters and cards appear above the fold -->
 <section class="contact-hero about-hero">
   <h4>Find Your Path</h4>
   <h1>Opportunities</h1>
@@ -49,11 +50,7 @@
 
 <!-- Opportunities Section -->
 <section class="opportunities-page">
-  <div class="opportunities-header">
-    <h4>Browse Opportunities</h4>
-    <h1>What's Available This Week</h1>
-    <p>Use the filters to find the right opportunity for you.</p>
-  </div>
+  <div id="opp-feedback" aria-live="polite"></div>
 
   <div class="opp-tabs">
     <button class="opp-tab active" data-filter="all">All</button>
@@ -65,6 +62,7 @@
   <div class="opp-grid" id="opp-grid">
     <c:forEach items="${internships}" var="intern">
       <article class="opp-card internship"
+               data-deadline="<c:out value='${intern.deadline}'/>"
                data-summary="<c:out value='${intern.description}'/>">
         <div class="opp-card-top">
           <span class="opp-badge">Internship</span>
@@ -83,7 +81,15 @@
             <c:when test="${not empty student}">
               <form method="post"
                     action="${cp}/student/internships/${intern.id}/apply"
-                    class="inline-form">
+                    class="inline-form confirm-action"
+                    data-requires-resume="true"
+                    data-has-resume="${not empty student.resumeFile}"
+                    data-resume-url="${cp}/student/profile#resume"
+                    data-item-title="<c:out value='${intern.title}'/>"
+                    data-confirm-action="apply for"
+                    data-confirm-title="Confirm Application"
+                    data-confirm-message="Are you sure you want to apply for this internship?"
+                    data-confirm-label="Yes, Apply">
                 <button type="submit" class="opp-apply">
                   Apply <i class="fa-solid fa-arrow-right"></i>
                 </button>
@@ -102,6 +108,7 @@
 
     <c:forEach items="${workshops}" var="workshop">
       <article class="opp-card workshop"
+               data-deadline="<c:out value='${workshop.deadline}'/>"
                data-summary="<c:out value='${workshop.description}'/>">
         <div class="opp-card-top">
           <span class="opp-badge">Workshop</span>
@@ -118,7 +125,14 @@
           <span class="opp-deadline"><i class="fa-regular fa-calendar"></i> Deadline: <c:out value="${workshop.deadline}"/></span>
           <c:choose>
             <c:when test="${not empty student}">
-              <form method="post" action="${cp}/student/workshops/${workshop.id}/register" class="inline-form">
+              <form method="post"
+                    action="${cp}/student/workshops/${workshop.id}/register"
+                    class="inline-form confirm-action"
+                    data-item-title="<c:out value='${workshop.title}'/>"
+                    data-confirm-action="register for"
+                    data-confirm-title="Confirm Registration"
+                    data-confirm-message="Are you sure you want to register for this workshop?"
+                    data-confirm-label="Yes, Register">
                 <button type="submit" class="opp-apply">Register <i class="fa-solid fa-arrow-right"></i></button>
               </form>
             </c:when>
@@ -150,6 +164,8 @@
 <jsp:include page="footer.jsp"></jsp:include>
 
 <script src="${cp}/assets/js/navbar.js"></script>
+<script src="${cp}/assets/js/confirm-modal.js"></script>
+<script src="${cp}/assets/js/opportunity.js"></script>
 <script src="${cp}/assets/js/filters.js"></script>
 
 </body>

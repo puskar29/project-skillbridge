@@ -12,6 +12,8 @@ public interface RegistrationDao extends JpaRepository<Registration, Long> {
 
     boolean existsByStudentAndWorkshop(Student student, Workshop workshop);
 
+    Optional<Registration> findByStudentAndWorkshop(Student student, Workshop workshop);
+
     List<Registration> findByStudentOrderByRegisteredAtDesc(Student student);
 
     List<Registration> findByWorkshopOrganizerAccountIdOrderByRegisteredAtDesc(Long organizerId);
